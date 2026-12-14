@@ -1,0 +1,2 @@
+/amdad /city 200
+/amdad/* /city/:splat 200
