@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -10,13 +11,6 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.pexels.com' },
       { protocol: 'https', hostname: 'cdn.pixabay.com' },
     ],
-  },
-  async rewrites() {
-    return {
-      afterFiles: [
-        { source: '/amdad/:slug*', destination: '/city/:slug*' },
-      ],
-    };
   },
 };
 
