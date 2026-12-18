@@ -10,7 +10,7 @@ import CallCTA from '@/components/site/CallCTA';
 
 import {
   JsonLdScript,
-  localBusinessSchema,
+  serviceSchema,
   faqSchema,
   breadcrumbSchema,
 } from '@/lib/schema';
@@ -19,7 +19,7 @@ import { SERVICES, serviceBySlug } from '@/data/services';
 import { SITE, NAV_SERVICES, TEHRAN_CITIES } from '@/data/site';
 import { RichTextBlock } from '@/components/site/RichText';
 
-import { ChevronLeft, Phone, Check } from 'lucide-react';
+import { ChevronLeft, Phone } from 'lucide-react';
 
 export const dynamicParams = false;
 
@@ -72,10 +72,14 @@ export default function ServicePage({
   if (!s) notFound();
 
   const path = `/services/${s.slug}`;
+  const pageUrl = `${SITE.url}${path}`;
 
   const schema = [
-    localBusinessSchema({
+    serviceSchema({
+      slug: s.slug,
+      name: s.title,
       description: s.metaDescription,
+      serviceType: s.title,
     }),
     faqSchema(s.faqs),
     breadcrumbSchema([
@@ -84,12 +88,8 @@ export default function ServicePage({
         url: SITE.url,
       },
       {
-        name: 'خدمات',
-        url: `${SITE.url}/services/${s.slug}`,
-      },
-      {
         name: s.title,
-        url: `${SITE.url}${path}`,
+        url: pageUrl,
       },
     ]),
   ];
@@ -101,7 +101,6 @@ export default function ServicePage({
       <Breadcrumb
         items={[
           { name: 'خانه', url: '/' },
-          { name: 'خدمات', url: `/services/${s.slug}` },
           { name: s.title },
         ]}
       />
@@ -109,7 +108,7 @@ export default function ServicePage({
       <section className="relative overflow-hidden bg-brand-navy py-14">
         <div className="container-x">
           <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
-            {s.metaTitle}
+            {s.title}
           </h1>
 
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -119,7 +118,7 @@ export default function ServicePage({
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href={`tel:${SITE.phone}`} className="btn-call">
               <Phone className="h-5 w-5" />
-              تماس فوری {SITE.phone}
+              تماس {SITE.phone}
             </a>
 
             <Link
@@ -172,7 +171,7 @@ export default function ServicePage({
           <aside className="space-y-5">
             <div className="rounded-2xl border border-brand-red/20 bg-red-50 p-6 text-center">
               <p className="text-sm font-semibold text-brand-red">
-                تماس فوری
+                تماس و ثبت درخواست
               </p>
 
               <a
@@ -183,13 +182,13 @@ export default function ServicePage({
               </a>
 
               <p className="mt-2 text-xs text-slate-600">
-                ۲۴ ساعته ۷ روز هفته
+                برای هماهنگی و اطلاع از شرایط ارائه خدمات تماس بگیرید.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6">
               <h3 className="text-sm font-bold text-brand-navy">
-                شهرهای تحت پوشش
+                مناطق تهران
               </h3>
 
               <ul className="mt-3 grid grid-cols-2 gap-1.5 text-xs text-slate-600">
@@ -208,23 +207,18 @@ export default function ServicePage({
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6">
               <h3 className="text-sm font-bold text-brand-navy">
-                مزایای خدمات
+                برای ثبت درخواست آماده کنید
               </h3>
 
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
-                {[
-                  'اعزام زیر ۲۰ دقیقه',
-                  'بیمه باربری کامل',
-                  'مجوز کانون جهانگردی',
-                  'تعرفه شفاف',
-                  'پشتیبانی ۲۴/۷',
-                ].map((b) => (
-                  <li key={b} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-brand-red" />
-                    {b}
-                  </li>
-                ))}
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+                <li>نوع و مدل خودرو</li>
+                <li>موقعیت مکانی خودرو</li>
+                <li>شرح مشکل یا خدمت موردنیاز</li>
               </ul>
+
+              <p className="mt-3 text-xs leading-5 text-slate-500">
+                ارائه این اطلاعات به بررسی دقیق‌تر درخواست و هماهنگی مناسب کمک می‌کند.
+              </p>
             </div>
           </aside>
         </div>
