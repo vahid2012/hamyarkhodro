@@ -79,7 +79,7 @@ export default function ServicePage({
       slug: s.slug,
       name: s.title,
       description: s.metaDescription,
-      serviceType: s.title,
+      serviceType: [s.title],
     }),
     faqSchema(s.faqs),
     breadcrumbSchema([
