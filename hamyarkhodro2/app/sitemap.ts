@@ -8,38 +8,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url.replace(/\/+$/, '');
 
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: `${base}/`,
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${base}/about`,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${base}/contact`,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${base}/blog`,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
+    { url: `${base}/`, changeFrequency: 'daily', priority: 1 },
+    { url: `${base}/about`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${base}/contact`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/blog`, changeFrequency: 'weekly', priority: 0.8 },
   ];
 
   const servicePages: MetadataRoute.Sitemap = SERVICES.map((s) => {
-    let path = `/${s.slug}`;
-
-    if (s.slug === 'amdad-khodro') {
-      path = '/emdad-khodro';
-    }
-
-    if (s.slug === 'khodro-bor') {
-      path = '/khodrobar';
-    }
+    const path =
+      s.slug === 'amdad-khodro'
+        ? '/emdad-khodro'
+        : s.slug === 'khodro-bor'
+          ? '/khodrobar'
+          : `/${s.slug}`;
 
     return {
       url: `${base}${path}`,
@@ -67,10 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPages,
   ];
 
-  // حذف URLهای تکراری
-  const uniquePages = Array.from(
+  return Array.from(
     new Map(allPages.map((page) => [page.url, page])).values()
   );
-
-  return uniquePages;
 }
