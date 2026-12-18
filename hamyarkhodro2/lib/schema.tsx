@@ -7,6 +7,7 @@ export type JsonLd = Record<string, unknown>;
 const BASE_URL = SITE.url.replace(/\/+$/, '');
 
 const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+const LOCAL_BUSINESS_ID = `${BASE_URL}/#localbusiness`;
 
 function absoluteUrl(path: string): string {
   return `${BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
@@ -56,6 +57,8 @@ export function websiteSchema(): JsonLd {
 
 /**
  * Local Business Schema
+ * فقط در صورتی استفاده شود که کسب‌وکار واقعاً شرایط معرفی به‌عنوان
+ * کسب‌وکار محلی را داشته باشد و اطلاعات آن قابل تأیید باشد.
  */
 export function localBusinessSchema(opts?: {
   areaServed?: string;
@@ -65,35 +68,48 @@ export function localBusinessSchema(opts?: {
   return {
     '@context': 'https://schema.org',
     '@type': 'AutomotiveBusiness',
-    '@id': `${BASE_URL}/#localbusiness`,
+    '@id': LOCAL_BUSINESS_ID,
     name: opts?.name ?? SITE.name,
     url: BASE_URL,
     telephone: SITE.phoneIntl,
-    image: absoluteUrl('/logo.png'),
-    priceRange: SITE.priceRange,
-    areaServed: opts?.areaServed ?? SITE.addressRegion,
     parentOrganization: {
       '@id': ORGANIZATION_ID,
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
-        opens: '00:00',
-        closes: '23:59',
-      },
-    ],
-    description:
-      opts?.description ??
-      'ارائه خدمات امداد خودرو، یدک کش، جرثقیل و خودروبر به صورت شبانه‌روزی.',
+    ...(opts?.areaServed
+      ? { areaServed: opts.areaServed }
+      : {}),
+    ...(opts?.description
+      ? { description: opts.description }
+      : {}),
+  };
+}
+
+/**
+ * Service Schema
+ */
+export function serviceSchema(opts: {
+  slug: string;
+  name: string;
+  description: string;
+  serviceType: string[];
+  areaServed?: string;
+}): JsonLd {
+  const pageUrl = absoluteUrl(`/services/${opts.slug}`);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: opts.name,
+    description: opts.description,
+    serviceType: opts.serviceType,
+    url: pageUrl,
+    provider: {
+      '@id': ORGANIZATION_ID,
+    },
+    ...(opts.areaServed
+      ? { areaServed: opts.areaServed }
+      : {}),
   };
 }
 
@@ -232,7 +248,7 @@ export function citySchema(
 
   const cityUrl = absoluteUrl(`/city/${city.slug}`);
 
-  const serviceSchema: JsonLd = {
+  const service: JsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${cityUrl}#service`,
@@ -263,7 +279,7 @@ export function citySchema(
   };
 
   return [
-    serviceSchema,
+    service,
     faqSchema(faqs),
   ];
 }
