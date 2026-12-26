@@ -45,7 +45,7 @@ export default function Header() {
         <div className="container-x flex h-9 items-center justify-between text-xs">
           <span className="flex items-center gap-2">
             <MapPin className="h-3.5 w-3.5 text-brand-sky" />
-            خدمات در تمام شهرهای استان تهران
+            خدمات در تهران، سمنان و شیراز
           </span>
           <span className="hidden items-center gap-2 sm:flex">
             <PhoneCall className="h-3.5 w-3.5 text-brand-red" />
@@ -61,7 +61,7 @@ export default function Header() {
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-base font-extrabold text-brand-navy sm:text-lg">
-              یدک کش خودرو استان تهران
+              همیار خودرو
             </span>
             <span className="text-[11px] text-slate-500">امداد خودرو ۲۴ ساعته</span>
           </span>
@@ -119,7 +119,7 @@ export default function Header() {
                   {TEHRAN_CITIES.map((c) => (
                     <Link
                       key={c.slug}
-                      href={`/amdad/${c.slug}`}
+                      href={`/city/${c.slug}`}
                       className="rounded-lg px-2 py-1.5 text-xs text-slate-700 transition-colors hover:bg-red-50 hover:text-brand-red"
                     >
                       {c.name}
