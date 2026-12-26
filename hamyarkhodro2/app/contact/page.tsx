@@ -90,7 +90,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-2xl font-extrabold text-brand-navy">فرم درخواست</h2>
             <p className="mt-2 text-sm text-slate-600">
-              فرم زیر را پر کنید تا در اسرع وقت با شما تماس بگیریم. برای درخواست فوری حتماً تماس بگیرید.
+              این فرم برنامه ایمیل دستگاه شما را با متن درخواست آماده می‌کند و ارسال آن باید در برنامه ایمیل تأیید شود. برای ثبت درخواست فوری، مستقیماً تماس بگیرید.
             </p>
             <div className="mt-6">
               <ContactForm />
