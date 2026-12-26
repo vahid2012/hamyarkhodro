@@ -432,7 +432,7 @@ function buildCityServicePage(
     title: serviceName,
     short: isTow ? `انتقال خودروهای خراب و تصادفی در ${city}` : `بازیابی خودروهای گرفتار و خارج‌شده از مسیر در ${city}`,
     icon: isTow ? 'Truck' : 'Construction',
-    image: isTow ? '/images/khodrobar-tehran.webp' : '/images/khodrobar-tehran.webp',
+    image: '',
     alt: isTow ? `یدک‌کش خودرو در ${city}؛ همیار خودرو` : `جرثقیل و بازیابی خودرو در ${city}؛ همیار خودرو`,
     metaTitle: `${serviceName} شبانه‌روزی | همیار خودرو | ${PHONE}`,
     metaDescription: `${serviceName}؛ بررسی امکان اعزام، هماهنگی حمل یا بازیابی و استعلام هزینه بر اساس موقعیت و شرایط خودرو. تماس مستقیم: ${PHONE}.`,
