@@ -113,8 +113,7 @@ export const SERVICES: ServiceDetail[] = [
     title: 'یدک کش',
     short: 'انتقال خودرو با یدک کش پلاتین و چرخ‌قفل',
     icon: 'Truck',
-    image:
-      'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1200&q=80',
+    image: '/images/khodrobar-tehran.webp',
     alt: 'یدک کش شبانه‌روزی در تهران، سمنان و شیراز',
     metaTitle: 'یدک کش ۲۴ ساعته تهران، سمنان و شیراز | 09032486073',
     metaDescription:
