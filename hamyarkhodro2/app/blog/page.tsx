@@ -9,9 +9,9 @@ import { SITE } from '@/data/site';
 import { Clock, ChevronLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'بلاگ یدک کش خودرو استان تهران | راهنمای امداد خودرو',
+  title: 'مجله همیار خودرو | راهنمای امداد خودرو، یدک‌کش و حمل خودرو',
   description:
-    'مقالات و راهنمای جامع امداد خودرو، یدک کش، جرثقیل و خودروبر در تهران و استان تهران. هزینه یدک کش، تفاوت خدمات و نکات ایمنی.',
+    'راهنماهای کاربردی درباره امداد خودرو، یدک‌کش، جرثقیل، خودروبر، نگهداری خودرو و ایمنی سفر در تهران، سمنان و شیراز.',
   alternates: { canonical: `${SITE.url}/blog` },
 };
 
@@ -28,9 +28,9 @@ export default function BlogPage() {
 
       <section className="bg-brand-navy py-14 text-white">
         <div className="container-x">
-          <h1 className="text-3xl font-extrabold text-white sm:text-4xl">بلاگ یدک کش خودرو استان تهران</h1>
+          <h1 className="text-3xl font-extrabold text-white sm:text-4xl">مجله راهنمای امداد خودرو و حمل خودرو</h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200">
-            مقالات و راهنمای جامع درباره امداد خودرو، یدک کش، جرثقیل و خودروبر در تهران و استان تهران.
+            مقالات کاربردی درباره امداد خودرو، یدک‌کش، جرثقیل، خودروبر و نکات ایمنی سفر در محدوده‌های تحت پوشش تهران، سمنان و شیراز.
           </p>
         </div>
       </section>
