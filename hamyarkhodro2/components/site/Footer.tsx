@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Truck, Phone, MapPin, Clock, ShieldCheck, Mail } from 'lucide-react';
+import { Truck, Phone, MapPin, Clock, ShieldCheck } from 'lucide-react';
 import { NAV_SERVICES, SITE, TEHRAN_CITIES, SEMNAN_CITIES, FARS_CITIES } from '@/data/site';
 
 export default function Footer() {
@@ -84,10 +84,6 @@ export default function Footer() {
             <li className="flex items-start gap-2 text-slate-400">
               <Clock className="mt-0.5 h-4 w-4 text-brand-sky" />
               ساعت کاری: ۲۴ ساعته، ۷ روز هفته
-            </li>
-            <li className="flex items-start gap-2 text-slate-400">
-              <Mail className="mt-0.5 h-4 w-4 text-brand-sky" />
-              {SITE.email}
             </li>
           </ul>
           <div className="pt-2 text-xs text-slate-500">
