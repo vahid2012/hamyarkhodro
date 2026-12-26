@@ -45,7 +45,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       image: post.image,
       author: { '@type': 'Organization', name: SITE.name },
       publisher: { '@type': 'Organization', name: SITE.name },
-      datePublished: post.date,
       inLanguage: 'fa-IR',
     },
     breadcrumbSchema([
