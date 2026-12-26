@@ -23,19 +23,13 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 // تابعی برای تولید آدرس جدید سرویس‌ها
-const getServiceUrl = (slug: string) => {
-  if (slug === 'amdad-khodro') return '/emdad-khodro';
-  if (slug === 'khodro-bor') return '/khodrobar';
-  return `/${slug}`;
-};
-
 export default function ServiceCards() {
   return (
     <section className="section-pad bg-white">
       <div className="container-x">
         <div className="mb-12 text-center">
-          <h2 className="text-2xl font-extrabold text-brand-navy sm:text-3xl">خدمات امداد خودرو استان تهران</h2>
-          <p className="mt-3 text-slate-600">مجموعه کامل خدمات امدادی و حمل خودرو در تمام شهرهای استان تهران</p>
+          <h2 className="text-2xl font-extrabold text-brand-navy sm:text-3xl">خدمات امداد خودرو و حمل خودرو</h2>
+          <p className="mt-3 text-slate-600">خدمات امدادی و حمل خودرو در محدوده‌های تحت پوشش تهران، سمنان و شیراز</p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => {
@@ -43,7 +37,7 @@ export default function ServiceCards() {
             return (
               <Link
                 key={s.slug}
-                href={getServiceUrl(s.slug)} // <--- اینجا اصلاح شد
+                href={`/services/${s.slug}`}
                 className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-brand-red/30 hover:shadow-xl"
               >
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-brand-red transition-colors group-hover:bg-brand-red group-hover:text-white">
