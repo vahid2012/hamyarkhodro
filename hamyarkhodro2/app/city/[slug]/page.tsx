@@ -17,6 +17,7 @@ import {
   SEMNAN_PAGE_FAQS,
   SHIRAZ_PAGE_BODY,
   SHIRAZ_PAGE_FAQS,
+  SERVICES,
 } from '@/data/services';
 
 import {
@@ -312,30 +313,48 @@ export default function CityPage({
         </div>
       </section>
 
-      {/* Other Tehran Cities */}
-      {isTehranProvince && (
-        <section className="bg-white py-10">
-          <div className="container-x">
-            <h2 className="mb-5 text-center text-xl font-bold text-brand-navy">
-              امداد خودرو در سایر شهرهای استان تهران
-            </h2>
-
-            <div className="flex flex-wrap justify-center gap-2">
-              {TEHRAN_CITIES
-                .filter((item) => item.slug !== city.slug)
-                .map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={`/city/${item.slug}`}
-                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-brand-red/40 hover:text-brand-red"
-                  >
-                    امداد خودرو {item.name}
-                  </Link>
-                ))}
-            </div>
+      {/* Related service pages */}
+      <section className="bg-white py-10">
+        <div className="container-x">
+          <h2 className="mb-5 text-center text-xl font-bold text-brand-navy">
+            خدمات قابل درخواست در {city.name}
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="rounded-xl border border-slate-200 p-4 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-red/40 hover:text-brand-red"
+              >
+                {service.title} در {city.name}
+                <span className="mt-1 block text-xs font-normal text-slate-500">{service.short}</span>
+              </Link>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
+
+      {/* Other cities in the same province */}
+      <section className="bg-slate-50 py-10">
+        <div className="container-x">
+          <h2 className="mb-5 text-center text-xl font-bold text-brand-navy">
+            امداد خودرو در سایر شهرهای {province}
+          </h2>
+          <div className="flex flex-wrap justify-center gap-2">
+            {CITIES
+              .filter((item) => item.province === city.province && item.slug !== city.slug)
+              .map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/city/${item.slug}`}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-brand-red/40 hover:text-brand-red"
+                >
+                  امداد خودرو {item.name}
+                </Link>
+              ))}
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <FAQAccordion
