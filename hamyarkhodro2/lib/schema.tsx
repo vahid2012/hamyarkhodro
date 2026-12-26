@@ -7,6 +7,7 @@ export type JsonLd = Record<string, unknown>;
 const BASE_URL = SITE.url.replace(/\/+$/, '');
 
 const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+const LOCAL_BUSINESS_ID = `${BASE_URL}/#localbusiness`;
 
 function absoluteUrl(path: string): string {
   return `${BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
