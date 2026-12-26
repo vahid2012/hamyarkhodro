@@ -46,19 +46,21 @@ export function generateMetadata({
     alternates: {
       canonical: pageUrl,
     },
-    openGraph: {
-      title: s.metaTitle,
-      description: s.metaDescription,
-      url: pageUrl,
-      images: [
-        {
-          url: s.image,
-          width: 1200,
-          height: 630,
-          alt: s.alt,
-        },
-      ],
-    },
+    ...(s.image ? {
+      openGraph: {
+        title: s.metaTitle,
+        description: s.metaDescription,
+        url: pageUrl,
+        images: [
+          {
+            url: s.image,
+            width: 1200,
+            height: 630,
+            alt: s.alt,
+          },
+        ],
+      },
+    } : {}),
   };
 }
 
@@ -135,16 +137,18 @@ export default function ServicePage({
       <section className="section-pad bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="overflow-hidden rounded-2xl">
-              <Image
-                src={s.image}
-                alt={s.alt}
-                title={s.title}
-                width={1200}
-                height={600}
-                className="h-64 w-full object-cover sm:h-80"
-              />
-            </div>
+            {s.image ? (
+              <div className="overflow-hidden rounded-2xl">
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  title={s.title}
+                  width={1200}
+                  height={600}
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+              </div>
+            ) : null}
 
             <div className="mt-8 space-y-5">
               <RichTextBlock paragraphs={s.body} />
