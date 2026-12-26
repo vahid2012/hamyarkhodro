@@ -4,13 +4,8 @@ export const SITE = {
   url: 'https://www.hamyar-khodro.ir',
   phone: '09032486073',
   phoneIntl: '+989032486073',
-  owner: 'آقای خسروبیگی',
-  license: 'کانون جهانگردی و اتومبیل‌رانی',
   hours: '۲۴ ساعته، ۷ روز هفته',
   hoursSchema: 'Mo-Su 00:00-23:59',
-  priceRange: '$$',
-  addressRegion: 'استان تهران',
-  addressCountry: 'IR',
   email: 'info@hamyar-khodro.ir',
   network: {
     tehrantowing: 'https://tehrantowing.ir',
