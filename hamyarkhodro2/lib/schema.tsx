@@ -24,10 +24,6 @@ export function organizationSchema(): JsonLd {
     name: SITE.name,
     url: BASE_URL,
     telephone: SITE.phoneIntl,
-    logo: {
-      '@type': 'ImageObject',
-      url: absoluteUrl('/logo.png'),
-    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE.phoneIntl,
