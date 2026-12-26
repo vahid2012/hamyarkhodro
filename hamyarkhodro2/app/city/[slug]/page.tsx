@@ -24,7 +24,6 @@ import {
   SITE,
   CITIES,
   cityBySlug,
-  TEHRAN_CITIES,
 } from '@/data/site';
 
 import { RichTextBlock } from '@/components/site/RichText';
