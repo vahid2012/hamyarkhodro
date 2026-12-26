@@ -145,7 +145,7 @@ export default function Header() {
                   {SEMNAN_CITIES.map((c) => (
                     <Link
                       key={c.slug}
-                      href={`/amdad/${c.slug}`}
+                      href={`/city/${c.slug}`}
                       className="rounded-lg px-2 py-1.5 text-xs text-slate-700 transition-colors hover:bg-red-50 hover:text-brand-red"
                     >
                       {c.name}
@@ -171,7 +171,7 @@ export default function Header() {
                   {FARS_CITIES.map((c) => (
                     <Link
                       key={c.slug}
-                      href={`/amdad/${c.slug}`}
+                      href={`/city/${c.slug}`}
                       className="rounded-lg px-2 py-1.5 text-xs text-slate-700 transition-colors hover:bg-red-50 hover:text-brand-red"
                     >
                       {c.name}
@@ -224,21 +224,21 @@ export default function Header() {
             </MobileSection>
             <MobileSection title="شهرهای استان تهران">
               {TEHRAN_CITIES.map((c) => (
-                <MobileLink key={c.slug} href={`/amdad/${c.slug}`} onClick={() => setOpen(false)}>
+                <MobileLink key={c.slug} href={`/city/${c.slug}`} onClick={() => setOpen(false)}>
                   {c.name}
                 </MobileLink>
               ))}
             </MobileSection>
             <MobileSection title="امداد خودرو سمنان">
               {SEMNAN_CITIES.map((c) => (
-                <MobileLink key={c.slug} href={`/amdad/${c.slug}`} onClick={() => setOpen(false)}>
+                <MobileLink key={c.slug} href={`/city/${c.slug}`} onClick={() => setOpen(false)}>
                   {c.name}
                 </MobileLink>
               ))}
             </MobileSection>
             <MobileSection title="امداد خودرو شیراز">
               {FARS_CITIES.map((c) => (
-                <MobileLink key={c.slug} href={`/amdad/${c.slug}`} onClick={() => setOpen(false)}>
+                <MobileLink key={c.slug} href={`/city/${c.slug}`} onClick={() => setOpen(false)}>
                   {c.name}
                 </MobileLink>
               ))}
