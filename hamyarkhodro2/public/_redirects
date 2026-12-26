@@ -1,9 +1,10 @@
-/amdad/* /city/:splat 301
-/emdad-khodro-* /city/:splat 301
 /emdad-khodro /services/amdad-khodro 301
-/khodrobar /services/khodro-bor 301
 /yadak-kesh /services/yadak-kesh 301
 /jarsaghil /services/jarsaghil 301
+/khodrobar /services/khodro-bor 301
 /battery /services/battery 301
 /pancher /services/pancher 301
 /haml-khodro-sefr /services/haml-khodro-sefr 301
+/amdad /city 301
+/amdad/* /city/:splat 301
+/emdad-khodro-* /city/:splat 301
