@@ -15,8 +15,8 @@ import {
   breadcrumbSchema,
 } from '@/lib/schema';
 
-import { SERVICES, serviceBySlug } from '@/data/services';
-import { SITE, NAV_SERVICES, CITIES, TEHRAN_CITIES, SEMNAN_CITIES, FARS_CITIES } from '@/data/site';
+import { ALL_SERVICES, NAV_SERVICES, serviceBySlug } from '@/data/services';
+import { SITE, CITIES, TEHRAN_CITIES, SEMNAN_CITIES, FARS_CITIES } from '@/data/site';
 import { RichTextBlock } from '@/components/site/RichText';
 
 import { ChevronLeft, Phone } from 'lucide-react';
@@ -24,7 +24,7 @@ import { ChevronLeft, Phone } from 'lucide-react';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({
+  return ALL_SERVICES.map((s) => ({
     slug: s.slug,
   }));
 }
