@@ -200,7 +200,16 @@ export function JsonLdScript({
 /**
  * Homepage Schema
  */
-export function homeSchema(): JsonLd[] {
+export function homeSchema(homeFaqs: CityFAQ[]): JsonLd[] {
+  return [
+    organizationSchema(),
+    websiteSchema(),
+    faqSchema(homeFaqs),
+  ];
+}
+
+/* Previous homepage schema used hard-coded FAQ content that differed from the visible page. */
+export function legacyHomeSchema(): JsonLd[] {
   const homeFaqs: CityFAQ[] = [
     {
       q: 'امداد خودرو استان تهران در چند دقیقه به محل می‌رسد؟',
