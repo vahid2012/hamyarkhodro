@@ -31,20 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const servicePages: MetadataRoute.Sitemap = SERVICES.map((service) => {
-    const path =
-      service.slug === 'amdad-khodro'
-        ? '/emdad-khodro'
-        : service.slug === 'khodro-bor'
-          ? '/khodrobar'
-          : `/${service.slug}`;
-
-    return {
-      url: `${base}${path}`,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    };
-  });
+  const servicePages: MetadataRoute.Sitemap = SERVICES.map((service) => ({
+    url: `${base}/services/${service.slug}`,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
 
   // City pages: app/city/[slug]/page.tsx
   const cityPages: MetadataRoute.Sitemap = CITIES.map((city) => ({
