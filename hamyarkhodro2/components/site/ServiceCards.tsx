@@ -53,13 +53,6 @@ export default function ServiceCards() {
             );
           })}
         </div>
-        <p className="mt-8 text-center text-sm text-slate-600">
-          برای اطلاعات بیشتر درباره یدک کش در تهران به{' '}
-          <a href="https://tehrantowing.ir" target="_blank" rel="noopener" className="ext-link">
-            یدک کش تهران
-          </a>{' '}
-          مراجعه کنید.
-        </p>
       </div>
     </section>
   );
