@@ -7,7 +7,6 @@ export type JsonLd = Record<string, unknown>;
 const BASE_URL = SITE.url.replace(/\/+$/, '');
 
 const ORGANIZATION_ID = `${BASE_URL}/#organization`;
-const LOCAL_BUSINESS_ID = `${BASE_URL}/#localbusiness`;
 
 function absoluteUrl(path: string): string {
   return `${BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
@@ -204,39 +203,6 @@ export function homeSchema(homeFaqs: CityFAQ[]): JsonLd[] {
   return [
     organizationSchema(),
     websiteSchema(),
-    faqSchema(homeFaqs),
-  ];
-}
-
-/* Previous homepage schema used hard-coded FAQ content that differed from the visible page. */
-export function legacyHomeSchema(): JsonLd[] {
-  const homeFaqs: CityFAQ[] = [
-    {
-      q: 'امداد خودرو استان تهران در چند دقیقه به محل می‌رسد؟',
-      a: 'زمان رسیدن امداد خودرو به محل به موقعیت جغرافیایی، ترافیک و فاصله تا نزدیک‌ترین نیروی امدادی بستگی دارد. برای اطلاع از زمان تقریبی اعزام با مرکز تماس بگیرید.',
-    },
-    {
-      q: 'آیا امداد خودرو و یدک کش استان تهران شبانه‌روزی فعال است؟',
-      a: 'برای ثبت درخواست خدمات امداد خودرو، یدک کش و حمل خودرو می‌توانید با شماره مرکز تماس بگیرید و درباره امکان ارائه خدمات در ساعت مورد نظر استعلام کنید.',
-    },
-    {
-      q: 'شماره امداد خودرو استان تهران چیست؟',
-      a: `شماره تماس امداد خودرو و یدک کش ${SITE.name} برابر با ${SITE.phone} است.`,
-    },
-    {
-      q: 'خدمات مرکز امداد خودرو شامل چه مواردی است؟',
-      a: 'خدمات قابل درخواست شامل امداد خودرو، یدک کش، جرثقیل، خودروبر، باتری به باتری و پنچرگیری است. نوع خدمت با توجه به وضعیت خودرو مشخص می‌شود.',
-    },
-    {
-      q: 'هزینه امداد خودرو چگونه محاسبه می‌شود؟',
-      a: 'هزینه خدمات با توجه به نوع خرابی، نوع خودرو، مسافت حمل و تجهیزات مورد نیاز تعیین می‌شود. پیش از ثبت سفارش، هزینه را استعلام کنید.',
-    },
-  ];
-
-  return [
-    organizationSchema(),
-    websiteSchema(),
-    localBusinessSchema(),
     faqSchema(homeFaqs),
   ];
 }
