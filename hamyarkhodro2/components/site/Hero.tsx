@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, Clock, ShieldCheck, ChevronLeft, Star } from 'lucide-react';
 import { SITE } from '@/data/site';
@@ -6,17 +5,11 @@ import { SITE } from '@/data/site';
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-brand-navy">
-      <div className="absolute inset-0">
-        <Image
-          src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1600&q=80"
-          alt="خدمات امداد خودرو و حمل خودرو همیار خودرو در تهران، سمنان و شیراز"
-          fill
-          priority
-          className="object-cover opacity-30"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-l from-brand-navy via-brand-navy/85 to-brand-navy/40" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_20%,rgba(14,165,233,0.22),transparent_42%),radial-gradient(ellipse_at_85%_85%,rgba(220,38,38,0.16),transparent_38%)]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-l from-brand-navy via-brand-navy/90 to-brand-navy/65" />
 
       <div className="container-x relative py-16 sm:py-20 lg:py-28">
         <div className="max-w-3xl">
