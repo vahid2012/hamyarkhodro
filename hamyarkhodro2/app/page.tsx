@@ -5,7 +5,7 @@ import CityGrid from '@/components/site/CityGrid';
 import FAQAccordion from '@/components/site/FAQAccordion';
 import CallCTA from '@/components/site/CallCTA';
 import { JsonLdScript, homeSchema } from '@/lib/schema';
-import { ShieldCheck, Clock, Phone, Star, MapPin, Car, Truck, BadgeCheck } from 'lucide-react';
+import { ShieldCheck, Clock, Phone, Car, Truck, BadgeCheck } from 'lucide-react';
 
 const homeFaqs = [
   {
@@ -49,7 +49,7 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <JsonLdScript data={homeSchema()} />
+      <JsonLdScript data={homeSchema(homeFaqs)} />
       <Hero />
       <TrustBar />
 
@@ -97,7 +97,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FAQAccordion items={homeFaqs} title="سوالات متداول امداد خودرو استان تهران" />
+      <FAQAccordion items={homeFaqs} title="سوالات متداول امداد خودرو در تهران، سمنان و شیراز" />
 
       <CallCTA />
     </>
