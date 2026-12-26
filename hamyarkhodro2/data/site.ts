@@ -1,6 +1,6 @@
 export const SITE = {
-  name: 'یدک کش خودرو استان تهران',
-  shortName: 'یدک کش خودرو استان تهران',
+  name: 'همیار خودرو',
+  shortName: 'همیار خودرو',
   url: 'https://www.hamyar-khodro.ir',
   phone: '09032486073',
   phoneIntl: '+989032486073',
