@@ -2,8 +2,8 @@ import { ShieldCheck, Clock, BadgeCheck, PhoneCall } from 'lucide-react';
 
 const items = [
   { icon: Clock, title: '۲۴ ساعته ۷ روز هفته', text: 'شبانه‌روزی در دسترس' },
-  { icon: ShieldCheck, title: 'مجوز کانون جهانگردی', text: 'خدمات رسمی و بیمه‌دار' },
-  { icon: BadgeCheck, title: 'اعزام زیر ۲۰ دقیقه', text: 'نزدیک‌ترین واحد به شما' },
+  { icon: ShieldCheck, title: 'هماهنگی پیش از اعزام', text: 'بررسی موقعیت و نوع خدمت' },
+  { icon: BadgeCheck, title: 'سه محدوده خدماتی', text: 'تهران، سمنان و شیراز' },
   { icon: PhoneCall, title: 'تماس فوری 09032486073', text: 'پشتیبانی بدون وقفه' },
 ];
 
