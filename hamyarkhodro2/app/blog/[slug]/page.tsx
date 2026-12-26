@@ -6,7 +6,7 @@ import Breadcrumb from '@/components/site/Breadcrumb';
 import CallCTA from '@/components/site/CallCTA';
 import { JsonLdScript, breadcrumbSchema } from '@/lib/schema';
 import { BLOG_POSTS, postBySlug } from '@/data/blog';
-import { SITE } from '@/data/site';
+import { SITE, NAV_SERVICES } from '@/data/site';
 import { RichText } from '@/components/site/RichText';
 import { Clock, ChevronLeft, Phone } from 'lucide-react';
 
@@ -115,6 +115,29 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   <ChevronLeft className="h-4 w-4" />
                 </Link>
               ))}
+            </div>
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <h2 className="text-lg font-bold text-brand-navy">راهنمای خدمات همیار خودرو</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              برای بررسی شرایط هر خدمت، جزئیات صفحه تخصصی آن را مطالعه کنید.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {NAV_SERVICES.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-brand-red/40 hover:text-brand-red"
+                >
+                  {service.title}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+              <Link href="/city/tehran" className="text-brand-red hover:underline">امداد خودرو تهران</Link>
+              <Link href="/city/semnan" className="text-brand-red hover:underline">امداد خودرو سمنان</Link>
+              <Link href="/city/shiraz" className="text-brand-red hover:underline">امداد خودرو شیراز</Link>
             </div>
           </div>
         </div>
