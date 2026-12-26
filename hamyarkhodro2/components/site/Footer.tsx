@@ -11,11 +11,10 @@ export default function Footer() {
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red text-white">
               <Truck className="h-6 w-6" />
             </span>
-            <span className="text-lg font-extrabold text-white">یدک کش خودرو استان تهران</span>
+            <span className="text-lg font-extrabold text-white">همیار خودرو</span>
           </div>
           <p className="text-sm leading-relaxed text-slate-400">
-            مرکز رسمی امداد خودرو، یدک کش، جرثقیل و خودروبر شبانه‌روزی در تمام شهرهای استان تهران با
-            مجوز کانون جهانگردی و اتومبیل‌رانی.
+            هماهنگی خدمات امداد خودرو، یدک‌کش، جرثقیل و خودروبر در محدوده‌های تحت پوشش تهران، سمنان و شیراز.
           </p>
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">
@@ -47,7 +46,7 @@ export default function Footer() {
           <ul className="grid grid-cols-2 gap-2 text-sm">
             {TEHRAN_CITIES.slice(0, 8).map((c) => (
               <li key={c.slug}>
-                <Link href={`/amdad/${c.slug}`} className="text-slate-400 transition-colors hover:text-brand-sky">
+                <Link href={`/city/${c.slug}`} className="text-slate-400 transition-colors hover:text-brand-sky">
                   {c.name}
                 </Link>
               </li>
@@ -80,7 +79,7 @@ export default function Footer() {
             </li>
             <li className="flex items-start gap-2 text-slate-400">
               <MapPin className="mt-0.5 h-4 w-4 text-brand-sky" />
-              استان تهران — پوشش تمام شهرهای استان
+              محدوده خدمات: تهران، سمنان و شیراز و شهرهای تحت پوشش اطراف
             </li>
             <li className="flex items-start gap-2 text-slate-400">
               <Clock className="mt-0.5 h-4 w-4 text-brand-sky" />
