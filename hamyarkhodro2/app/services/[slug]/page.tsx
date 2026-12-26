@@ -139,6 +139,7 @@ export default function ServicePage({
               <Image
                 src={s.image}
                 alt={s.alt}
+                title={s.title}
                 width={1200}
                 height={600}
                 className="h-64 w-full object-cover sm:h-80"
