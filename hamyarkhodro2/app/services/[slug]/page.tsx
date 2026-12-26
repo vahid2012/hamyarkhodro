@@ -121,13 +121,13 @@ export default function ServicePage({
               تماس {SITE.phone}
             </a>
 
-            <Link
-              href="/contact"
+            <a
+              href={`tel:${SITE.phone}`}
               className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10"
             >
-              درخواست آنلاین
+              تماس و هماهنگی
               <ChevronLeft className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
