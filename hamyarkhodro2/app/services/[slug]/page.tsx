@@ -16,7 +16,7 @@ import {
 } from '@/lib/schema';
 
 import { SERVICES, serviceBySlug } from '@/data/services';
-import { SITE, NAV_SERVICES, TEHRAN_CITIES } from '@/data/site';
+import { SITE, NAV_SERVICES, CITIES, TEHRAN_CITIES, SEMNAN_CITIES, FARS_CITIES } from '@/data/site';
 import { RichTextBlock } from '@/components/site/RichText';
 
 import { ChevronLeft, Phone } from 'lucide-react';
@@ -153,7 +153,6 @@ export default function ServicePage({
               <h2 className="text-lg font-bold text-brand-navy">
                 خدمات مرتبط
               </h2>
-
               <div className="mt-4 flex flex-wrap gap-2">
                 {NAV_SERVICES.filter((n) => n.slug !== s.slug).map((n) => (
                   <Link
@@ -163,6 +162,35 @@ export default function ServicePage({
                   >
                     {n.title}
                   </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+              <h2 className="text-lg font-bold text-brand-navy">مناطق ارائه خدمات</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                برای بررسی جزئیات خدمات در شهر موردنظر، صفحه همان شهر را ببینید.
+              </p>
+              <div className="mt-4 space-y-4">
+                {[
+                  { title: 'استان تهران', cities: CITIES.filter((city) => city.province === 'tehran') },
+                  { title: 'استان سمنان', cities: SEMNAN_CITIES },
+                  { title: 'شیراز و شهرهای اطراف', cities: FARS_CITIES },
+                ].map((region) => (
+                  <div key={region.title}>
+                    <h3 className="mb-2 text-sm font-bold text-brand-navy">{region.title}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {region.cities.map((city) => (
+                        <Link
+                          key={city.slug}
+                          href={`/city/${city.slug}`}
+                          className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-700 hover:border-brand-red/40 hover:text-brand-red"
+                        >
+                          {city.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
