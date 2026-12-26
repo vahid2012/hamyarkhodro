@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Breadcrumb from '@/components/site/Breadcrumb';
 import CallCTA from '@/components/site/CallCTA';
 import ContactForm from '@/components/site/ContactForm';
-import { JsonLdScript, localBusinessSchema, breadcrumbSchema } from '@/lib/schema';
+import { JsonLdScript, organizationSchema, breadcrumbSchema } from '@/lib/schema';
 import { SITE } from '@/data/site';
 import { Phone, MapPin, Clock, Mail } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'تماس با ما — یدک کش خودرو استان تهران | 09032486073',
+  title: 'تماس با همیار خودرو | شماره امداد خودرو و یدک‌کش',
   description:
-    'برای تماس با مرکز یدک کش خودرو استان تهران با شماره 09032486073 تماس بگیرید. آدرس: استان تهران. ساعت کار: ۲۴ ساعته ۷ روز هفته.',
+    'برای هماهنگی امداد خودرو، یدک‌کش، جرثقیل و خودروبر در محدوده‌های تحت پوشش تهران، سمنان و شیراز با شماره 09032486073 تماس بگیرید.',
   alternates: { canonical: `${SITE.url}/contact` },
 };
 
@@ -18,7 +18,7 @@ export default function ContactPage() {
     <>
       <JsonLdScript
         data={[
-          localBusinessSchema(),
+          organizationSchema(),
           breadcrumbSchema([
             { name: 'خانه', url: SITE.url },
             { name: 'تماس با ما', url: `${SITE.url}/contact` },
@@ -29,7 +29,7 @@ export default function ContactPage() {
 
       <section className="bg-brand-navy py-14 text-white">
         <div className="container-x">
-          <h1 className="text-3xl font-extrabold text-white sm:text-4xl">تماس با یدک کش خودرو استان تهران</h1>
+          <h1 className="text-3xl font-extrabold text-white sm:text-4xl">تماس با همیار خودرو</h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
             برای درخواست امداد خودرو، یدک کش، جرثقیل و خودروبر در استان تهران، با شماره 09032486073 تماس
             بگیرید. مرکز ما به‌صورت ۲۴ ساعته و ۷ روز هفته در دسترس شماست.
@@ -60,8 +60,8 @@ export default function ContactPage() {
                   <MapPin className="h-6 w-6" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-brand-navy">آدرس</p>
-                  <p className="mt-1 text-sm text-slate-600">استان تهران — پوشش تمام ۲۶ شهر استان تهران و جاده‌های اطراف</p>
+                  <p className="text-sm font-bold text-brand-navy">محدوده خدمات</p>
+                  <p className="mt-1 text-sm text-slate-600">تهران، سمنان و شیراز و شهرهای اطراف تحت پوشش؛ پوشش دقیق با اعلام موقعیت بررسی می‌شود.</p>
                 </div>
               </div>
 
