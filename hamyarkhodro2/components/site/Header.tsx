@@ -196,10 +196,11 @@ export default function Header() {
 
         <a
           href={`tel:${SITE.phone}`}
-          className="hidden items-center gap-2 rounded-xl bg-brand-red px-4 py-2.5 text-base font-bold text-white shadow-lg shadow-red-500/30 transition-all hover:bg-brand-red-dark active:scale-[0.98] md:flex"
+          aria-label={`تماس فوری با همیار خودرو به شماره ${SITE.phone}`}
+          className="flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-red text-white shadow-lg shadow-red-500/30 transition-all hover:bg-brand-red-dark active:scale-[0.98] md:h-auto md:w-auto md:px-4 md:py-2.5 md:text-base md:font-bold"
         >
           <Phone className="h-5 w-5" />
-          {SITE.phone}
+          <span className="hidden md:inline">{SITE.phone}</span>
         </a>
 
         <button
