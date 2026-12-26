@@ -6,7 +6,6 @@ export const SITE = {
   phoneIntl: '+989032486073',
   hours: '۲۴ ساعته، ۷ روز هفته',
   hoursSchema: 'Mo-Su 00:00-23:59',
-  email: 'info@hamyar-khodro.ir',
   network: {
     tehrantowing: 'https://tehrantowing.ir',
     semnan: 'https://emdadkhodro-semnan.ir',
