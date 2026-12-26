@@ -53,14 +53,14 @@ export default function Footer() {
             ))}
             {SEMNAN_CITIES.slice(0, 2).map((c) => (
               <li key={c.slug}>
-                <Link href={`/amdad/${c.slug}`} className="text-slate-400 transition-colors hover:text-brand-sky">
+                <Link href={`/city/${c.slug}`} className="text-slate-400 transition-colors hover:text-brand-sky">
                   {c.name}
                 </Link>
               </li>
             ))}
             {FARS_CITIES.slice(0, 2).map((c) => (
               <li key={c.slug}>
-                <Link href={`/amdad/${c.slug}`} className="text-slate-400 transition-colors hover:text-brand-sky">
+                <Link href={`/city/${c.slug}`} className="text-slate-400 transition-colors hover:text-brand-sky">
                   {c.name}
                 </Link>
               </li>
