@@ -31,8 +31,8 @@ export default function ContactPage() {
         <div className="container-x">
           <h1 className="text-3xl font-extrabold text-white sm:text-4xl">تماس با همیار خودرو</h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            برای درخواست امداد خودرو، یدک کش، جرثقیل و خودروبر در استان تهران، با شماره 09032486073 تماس
-            بگیرید. مرکز ما به‌صورت ۲۴ ساعته و ۷ روز هفته در دسترس شماست.
+            برای هماهنگی درخواست امداد خودرو، یدک‌کش، جرثقیل و خودروبر در محدوده‌های تحت پوشش تهران،
+            سمنان و شیراز با شماره 09032486073 تماس بگیرید. خدمات به‌صورت شبانه‌روزی قابل درخواست است.
           </p>
         </div>
       </section>
