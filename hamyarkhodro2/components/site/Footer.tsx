@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">
               <ShieldCheck className="h-3.5 w-3.5 text-brand-sky" />
-              مجوز رسمی کانون جهانگردی
+              هماهنگی پیش از اعزام
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">
               <Clock className="h-3.5 w-3.5 text-brand-sky" />
@@ -105,7 +105,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10 py-5">
         <div className="container-x flex flex-col items-center justify-between gap-3 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} یدک کش خودرو استان تهران — تمامی حقوق محفوظ است.</p>
+          <p>© {new Date().getFullYear()} همیار خودرو — تمامی حقوق محفوظ است.</p>
           <p className="flex items-center gap-2">
             <Link href="/about" className="hover:text-slate-300">درباره ما</Link>
             <span>·</span>
