@@ -15,6 +15,8 @@ import {
   cityWhySection,
   TEHRAN_PAGE_BODY,
   TEHRAN_PAGE_FAQS,
+  SHAHRIAR_PAGE_BODY,
+  SHAHRIAR_PAGE_FAQS,
   SEMNAN_PAGE_BODY,
   SEMNAN_PAGE_FAQS,
   SHIRAZ_PAGE_BODY,
@@ -127,13 +129,16 @@ export default function CityPage({
   const cityUrl = getCityUrl(city.slug);
 
   const isTehran = city.slug === 'tehran';
+  const isShahriar = city.slug === 'shahriar';
   const isSemnan = city.slug === 'semnan';
   const isShiraz = city.slug === 'shiraz';
   const isTehranProvince = city.province === 'tehran';
 
   const faqs = isTehran
     ? TEHRAN_PAGE_FAQS
-    : isSemnan
+    : isShahriar
+      ? SHAHRIAR_PAGE_FAQS
+      : isSemnan
       ? SEMNAN_PAGE_FAQS
       : isShiraz
       ? SHIRAZ_PAGE_FAQS
@@ -141,7 +146,9 @@ export default function CityPage({
 
   const body = isTehran
     ? TEHRAN_PAGE_BODY
-    : isSemnan
+    : isShahriar
+      ? SHAHRIAR_PAGE_BODY
+      : isSemnan
       ? SEMNAN_PAGE_BODY
       : isShiraz
       ? SHIRAZ_PAGE_BODY
