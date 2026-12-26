@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <Image
           src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1600&q=80"
-          alt="امداد خودرو و یدک کش خودرو استان تهران ۲۴ ساعته"
+          alt="خدمات امداد خودرو و حمل خودرو همیار خودرو در تهران، سمنان و شیراز"
           fill
           priority
           className="object-cover opacity-30"
@@ -22,17 +22,17 @@ export default function Hero() {
         <div className="max-w-3xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur">
             <ShieldCheck className="h-4 w-4 text-brand-sky" />
-            مجوز رسمی کانون جهانگردی و اتومبیل‌رانی
+            هماهنگی خدمات امدادی و حمل خودرو
           </div>
 
           <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl text-balance">
-            یدک کش خودرو استان تهران | امداد خودرو ۲۴ ساعته
+            امداد خودرو، یدک‌کش و خودروبر در تهران، سمنان و شیراز
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            یدک کش خودرو استان تهران با شماره 09032486073 در تمام شهرهای استان تهران به‌صورت شبانه‌روزی
-            خدمات یدک کش، جرثقیل، خودروبر و امداد خودرو ارائه می‌دهد. این مرکز دارای مجوز رسمی از کانون
-            جهانگردی و اتومبیل‌رانی است و در کمتر از ۲۰ دقیقه در محل حاضر می‌شود.
+            همیار خودرو برای هماهنگی امداد خودرو، یدک‌کش، جرثقیل و خودروبر در محدوده‌های تحت پوشش تهران،
+            سمنان و شیراز پاسخ‌گوی درخواست شماست. موقعیت خودرو و نوع خدمت را اعلام کنید تا امکان ارائه
+            خدمات و زمان تقریبی اعزام بررسی و هماهنگ شود.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -56,11 +56,11 @@ export default function Hero() {
             </span>
             <span className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-brand-red-light" />
-              بیمه باربری کامل
+              هماهنگی پیش از اعزام
             </span>
             <span className="flex items-center gap-2">
               <Star className="h-5 w-5 text-brand-red-light" />
-              اعزام در کمتر از ۲۰ دقیقه
+              سه محدوده خدماتی
             </span>
           </div>
         </div>
