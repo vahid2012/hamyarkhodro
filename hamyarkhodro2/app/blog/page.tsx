@@ -9,7 +9,7 @@ import { SITE } from '@/data/site';
 import { Clock, ChevronLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'مجله همیار خودرو | راهنمای امداد خودرو، یدک‌کش و حمل خودرو',
+  title: 'مجله راهنمای امداد خودرو، یدک‌کش و حمل خودرو',
   description:
     'راهنماهای کاربردی درباره امداد خودرو، یدک‌کش، جرثقیل، خودروبر، نگهداری خودرو و ایمنی سفر در تهران، سمنان و شیراز.',
   alternates: { canonical: `${SITE.url}/blog` },
