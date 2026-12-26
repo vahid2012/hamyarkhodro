@@ -7,6 +7,7 @@
 /battery /services/battery 301
 /pancher /services/pancher 301
 /haml-khodro-sefr /services/haml-khodro-sefr 301
-/amdad /city 301
+/amdad / 301
 /amdad/* /city/:splat 301
 /emdad-khodro-* /city/:splat 301
+/amdad-khodro-* /city/:splat 301
