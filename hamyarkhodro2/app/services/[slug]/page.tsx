@@ -15,8 +15,8 @@ import {
   breadcrumbSchema,
 } from '@/lib/schema';
 
-import { ALL_SERVICES, NAV_SERVICES, serviceBySlug } from '@/data/services';
-import { SITE, CITIES, TEHRAN_CITIES, SEMNAN_CITIES, FARS_CITIES } from '@/data/site';
+import { ALL_SERVICES, serviceBySlug } from '@/data/services';
+import { SITE, NAV_SERVICES, CITIES, TEHRAN_CITIES, SEMNAN_CITIES, FARS_CITIES } from '@/data/site';
 import { RichTextBlock } from '@/components/site/RichText';
 
 import { ChevronLeft, Phone } from 'lucide-react';
